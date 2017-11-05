@@ -38,7 +38,7 @@ Let's create CML containing the array of different types:
 ```C++
 d_dom *d = d_alloc_dom();
 d_var *arr = d_set_array(d_root(d), d, 6); // make root array node
-d_set_str   (d_at(arr, 0), d, "apples"); // access to i-th array item and set it to string
+d_set_str   (d_at(arr, 0), d, "apples"); // access to 0-th array item and set it to string
 d_set_bool  (d_at(arr, 1), 1); // root[1] = true
 d_set_double(d_at(arr, 2), 3.14); // double
 d_set_int   (d_at(arr, 3), 42); // int
@@ -59,7 +59,7 @@ This will produce this CML:
 ```
 
 ## Create CML Having Structures
-1. Create DOM and fill it with names of containing data structures and its fields:
+1. Create DOM and fill it with information about structure types and their fields:
 ```C++
 d_dom *d = d_alloc_dom();
 d_type *point_t = d_add_type(d, "Point");
