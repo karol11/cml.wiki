@@ -85,12 +85,111 @@ Point
 y 21
 x 42
 ```
-## TBD
-- Define cross-references.
-- Nested structures example.
-- Null and Undefined.
-- Named.
-- Read - modify write example.
-- Change topology and move node.
-- Traverse, mark with tags.
-- Garbage Collector.
+
+## Tree-like structure with nested objects
+
+Let's encode polygon having three points:
+```C++
+d_dom *d = d_alloc_dom();
+// Define a Polygon type
+d_type *polygon_t = d_add_type(d, "Polygon");
+d_field *p_points = d_add_field(polygon_t, "points");
+
+// Create the polygon instance and the array of points
+d_var *pl = d_set_struct(d_root(d), polygon_t);
+d_var *points = d_set_array(d_get_field(pl, p_points), d, 3);
+
+// Define a point type. (point_t, px and py will be global variables.)
+point_t = d_add_type(d, "Point");
+px = d_add_field(point_t, "x");
+py = d_add_field(point_t, "y");
+
+// Fill array with three points
+mk_point(d_at(points, 0), 0, 0);
+mk_point(d_at(points, 1), 10, 20);
+mk_point(d_at(points, 2), -10, 0);
+
+// Somethere in global scope
+d_type *point_t;
+d_field *px, *py;
+
+void mk_point(d_var *dst, int x, int y) {
+	d_var *p = d_set_struct(dst, point_t);
+	d_set_int(d_get_field(p, px), x);
+	d_set_int(d_get_field(p, py), y);
+}
+```
+
+This code will create CML:
+```
+Polygon
+points :3
+	Point
+	y 0
+	x 0
+
+	Point
+	y 20
+	x 10
+
+	Point
+	y 0
+	x -10
+```
+
+## Cross-references
+
+Let's add `focused` field to our polygon in our previous example.\
+And make this field point to one of points of this polygon.
+```C++
+// after all code creating the polygon from previous example:
+d_field *p_focused = d_add_field(polygon_t, "focused"); // add a new field to existing type
+d_set_ref(
+	d_get_field(pl, p_focused),
+	d_get_ref(d_at(points, 1)));
+```
+This produces CML like this:
+```
+Polygon
+focused Point._localName1
+	y 20
+	x 10
+points :3
+	Point
+	y 0
+	x 0
+
+	=_localName1
+	Point
+	y 0
+	x -10
+```
+It has to be said explicitly, that after this CML will be loaded in DOM again, both pointers `root.focused` and `root.points[1]` will share the same `Point` instance.
+
+## Named objects
+
+Let's give a user-defined name to some points in above example:
+```C++
+// after all code of the previous example
+d_set_name(d_at(points, 1), "P1");
+d_set_name(d_at(points, 2), "P2");
+```
+
+The result CML will look like this:
+```
+Polygon
+focused Point.P1
+	y 20
+	x 10
+points :3
+	Point
+	y 0
+	x 0
+
+	=P1
+	Point.P2
+	y 0
+	x -10
+```
+
+[Next page: Load-Modify-Write examples TBD](TBD)
