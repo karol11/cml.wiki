@@ -192,4 +192,4 @@ points :3
 	x -10
 ```
 
-[Next page: Load-Modify-Write examples TBD](TBD)
+[Next page: Load-Modify-Write examples](How-to-Load-Modify-Write-CML-using-DOM-in-C-and-CPP)
