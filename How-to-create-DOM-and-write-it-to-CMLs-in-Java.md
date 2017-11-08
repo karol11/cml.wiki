@@ -15,9 +15,9 @@ d.root = "oranges";
 ```
 2. Write it to file:
 ```Java
-FileWriter f = new FileWriter("out.cml");
-CmlDomWriter.write(d, f);
-f.close();
+try(FileWriter f = new FileWriter("out.cml")) {
+  CmlDomWriter.write(d, f);
+}
 ```
 
 ## More complex example:
