@@ -42,8 +42,8 @@ int main() {
 }
 ```
 Where:
-- `cmlw_create` and `cmlw_dispose` - crates and disposes writer.
-- `cmlw_struct` and `cmlw_end_struct` - marks the begin and end the structure definition.
+- `cmlw_create` and `cmlw_dispose` - creates and disposes writer.
+- `cmlw_struct` and `cmlw_end_struct` - marks the begin and end of the structure definition.
    - Caller should preserve the result of `cmlw_struct` and pass it to `cmlw_end_struct`.
    - `cmlw_struct` receives type name and instance id, (id can be null for unnamed structures).
 - `cmlw_array` and `cmlw_end_array` - marks the begin and end of array definition.
@@ -53,15 +53,15 @@ Where:
 - `cmlw_ref` - writes '=' reference
 
 All writing functions receive `field_name` parameter.
-- It should be NULL for array root node and array item.
+- It should be NULL for root node and array item.
 - It should define field name for structure field.
 
-All functions return result code:
-- `result < 0` - error from `cmlw_error_codes`
-- `result >= 0` - ok (`cmlw_struct` and `cmlw_struct` context for `cmlw_end_*` functions).
+All functions return a result code:
+- `result < 0` - error - one of the `cmlw_error_codes` enum.
+- `result >= 0` - ok (`cmlw_struct` and `cmlw_struct` returns context for `cmlw_end_*` functions).
 
-As writer hits any error condition, it stops writing.
-Thus it is sufficient to check the result code of last call.
+As the writer hits any error condition, it stops writing.
+Thus it is sufficient to check the result code of the last call.
 Also the incomplete stream can show the error position.
 
 This code produces CML of this form:
