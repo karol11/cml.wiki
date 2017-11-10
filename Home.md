@@ -15,12 +15,12 @@ features:
 - [CML Samples](https://github.com/karol11/cml/tree/master/cml_samples)
 - [CML Syntax](https://github.com/karol11/cml/blob/master/docs/01-CML%20syntax.md)
 - C/C++:
-  - [How to use CML as config file (Read using DOM)](https://github.com/karol11/cml/blob/master/c/README.md)
+  - [Introduction and How to use CML as config file (Read using DOM)](https://github.com/karol11/cml/blob/master/c/README.md)
   - [How to create DOM and write it to CML](https://github.com/karol11/cml/wiki/How-to-create-DOM-and-write-it-to-CMLs-in-C-and-CPP)
   - [How to Load-Modify-Write CML using DOM](https://github.com/karol11/cml/wiki/How-to-Load-Modify-Write-CML-using-DOM-in-C-and-CPP)
   - [How to write application data directly to CML in STAX mode bypassing DOM creation](https://github.com/karol11/cml/wiki/STAX-Writer-in-C-and-CPP).
 - Java
-  - [How to use CML as config file (Read using DOM)](https://github.com/karol11/cml/blob/master/java/README.md).
+  - [Introduction and How to use CML as config file (Read using DOM)](https://github.com/karol11/cml/blob/master/java/README.md).
   - [How to Load-Modify-Write CML using DOM in Java](https://github.com/karol11/cml/wiki/How-to-Load-Modify-Write-CML-using-DOM-in-Java).
   - [How to write application data directly to CML in STAX mode bypassing DOM creation](https://github.com/karol11/cml/wiki/STAX-Writer-in-Java).
 - JavaScript
