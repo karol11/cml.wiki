@@ -23,7 +23,7 @@ features:
   - [Introduction and How to use CML as config file (Read using DOM)](https://github.com/karol11/cml/blob/master/java/README.md).
   - [How to create DOM and write it to CML](https://github.com/karol11/cml/wiki/How-to-create-DOM-and-write-it-to-CMLs-in-Java).
   - [How to Load-Modify-Write CML using DOM in Java](https://github.com/karol11/cml/wiki/How-to-Load-Modify-Write-CML-using-DOM-in-Java).
-  - [How to serialize/deserialize application data using reflection](JavaReflection)
+  - [How to serialize/deserialize application data using reflection](https://github.com/karol11/cml/wiki/How-to-Read-Write-Java-Objects-to-CML-File-Using-Reflection)
   - [How to read/write application data to CML manually in STAX mode](https://github.com/karol11/cml/wiki/STAX-Writer-in-Java).
 - JavaScript
   - [parse / stringify](https://github.com/karol11/cml/blob/master/javascript/README.md)
