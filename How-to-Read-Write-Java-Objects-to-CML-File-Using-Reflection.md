@@ -1,4 +1,4 @@
-Out test application has these classes
+Our test application has these classes
 ```Java
 class Phone {
 	String number;
