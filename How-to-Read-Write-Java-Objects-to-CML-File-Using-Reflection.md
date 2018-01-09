@@ -63,8 +63,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.gmail.andrewkoder82.CmlReflectReader;
-import com.gmail.andrewkoder82.CmlReflectWriter;
+import com.github.karol11.cml.CmlReflectReader;
+import com.github.karol11.cml.CmlReflectWriter;
 
 class Phone {
 	String number;
