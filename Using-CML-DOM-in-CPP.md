@@ -19,12 +19,27 @@ int main () {
 	}
 	{ // sample of how to read and access CML using DOM on C++
 		dom d(std::ifstream("config.cml", std::ios::in|std::ios::binary)); // Read dom
-		type conf = d >> "TestConfig";                      // Extract existing type
-		var list = d[conf >> "cmlList"];                    // Extract type field, and take field value from root node
-		for (int i = 0; i < list.size(); i++)               // Iterate
-			printf("[%d] = %s\n", i, list[i](""));          // Access item by index and take string
+		type conf = d >> "TestConfig";      // Extract existing type
+		var list = d[conf >> "cmlList"];    // Extract field info, and take field value from root node
+		for (var i: list)                   // Iterate
+			printf(" %s\n", i(""));     // Take string with default value
 		printf("timeout = %d\n", d[conf >> "timeout"](1800)); // Access int field
 	}
 	return 0;
 }
 ```
+Where:
+- `dom >> "name"` - returns the named type if any.
+- `dom(name)` - creates the named type 
+- `type >> "name"` - returns the named field from this type.
+- `type(name)` - creates the named field in type.
+- `var[field]` returns the field value from dom node
+- `var(default_value)` returns the primitive value - bool, int double, string. Type are defined by the type of the `default_value` parameter.
+- `var` is iterable and indexable if it is an array.
+- any `var` method if applied to `dom`, acts on root var.
+- `var` can be dereferenced with `operator *`, it extracts `struct`
+- struct is iterable by fields and have `type` and `name` getter.
+- `var(field or field_name, new_val)` - adds or sets the struct value.
+- `type()` or `type(field, value)` - creates the new struct instance with optional field.
+- `arr(dom)` - creates the array instance, that can be populated with the series of `+` operators.
+- `dom(stream)` and `dom.write(stream)` - handle encoding/decoding.
